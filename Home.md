@@ -3,7 +3,7 @@
 ## Tutorials
 
 ## Architecture
- - [BigDecimal architecture and implementation](../BigDecimal-Architecture-and-Implementation)
+ - [BigDecimal architecture and implementation](../wiki/BigDecimal-Architecture-and-Implementation)
 
 ## Roadmap
 
