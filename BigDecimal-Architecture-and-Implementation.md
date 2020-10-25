@@ -27,7 +27,7 @@ The exception is division, because significands are integers, they only support 
 #### Case 1, division resulting in a remainder:
 ```kotlin
 val a = Float.MIN_VALUE.toBigDecimal() // Creates a big decimal with significand 14
-val divided = a / 5
+val divided = a / 10
 ```
 If we didn't do any preparation of operands in division step and just let the BigInteger do the division the result would be 
 `14 / 10 = 1 with a remainder 4` so we would get 1 as an answer and then need some special handling to continue dividing by using the remainder.
