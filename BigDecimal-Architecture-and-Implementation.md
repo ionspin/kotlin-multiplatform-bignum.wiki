@@ -42,7 +42,7 @@ Currently the formula for that preparation is:
 
 So what we created in the end is the prepared umber that has precision of `firstOperand + (secondOperand * 2 + 6)`
 in out example we had a precision of 2 for first operand and 2 for second operand so the prepared operand had precision of 12 (number of digits in 140000000000)
-Then if we divide by 10 we get 14000000000 which is the number you are seeing in your tests. The result is always correct, it's just that the precision has been 
+Then if we divide by 10 we get 14000000000. The result is always correct, it's just that the precision has been increased.
 
 #### Case 2, infinite division
 This one is actually more important, consider the following case:
@@ -51,7 +51,7 @@ val a = 1.toBigDecimal()
 val b = a / 3
 ```
 
-The result of that division is mathematically 1.333... repeating to infinity, and we cannot really calculate that or represent it in memory.
+The result of that division is mathematically 0.333... repeating to infinity, and we cannot really calculate that or represent it in memory.
 Because we are in unlimited precision mode we are claiming to the user that we will return a correct result no matter what are the operands. So to handle these situations we use the same approach as in case 1, we expand the precision of dividend by using the aforementioned formula and execute the division, in this case it would look like this
 ```
 100000000 / 3 = 33333333 with remainder 1
